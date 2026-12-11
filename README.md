@@ -43,8 +43,8 @@ Any modern browser (Chrome, Edge or Firefox). Nothing needs to be installed.
 2. Open **`index.html`** in your browser (double-click it).
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+https://github.com/Maha-Munir/System-Design.git
+cd System-Design
 # then open index.html in your browser
 ```
 
