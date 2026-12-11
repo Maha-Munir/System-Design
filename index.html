@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>System Design • Visual Learning</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="practice.css">
+    <link rel="stylesheet" href="design-lab.css">
+    <link rel="stylesheet" href="cheatsheets.css">
+</head>
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- TOP NAVIGATION BAR                     -->
+    <!-- ====================================== -->
+
+    <header class="top">
+
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the course menu" aria-expanded="false"></button>
+
+        <!-- Website Logo -->
+        <a class="brand" href="#/request/1" aria-label="System Design — home">
+            <svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 10.5v4.5M8 19.5v-4.5h16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="9.5" y="2.5" width="13" height="8.5" rx="2.4" fill="#fcd4ad" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="2.2" y="19.5" width="12" height="9" rx="2.4" fill="#a9c5e8" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M18.2 20.5v6.6a5.6 2.1 0 0 0 11.2 0v-6.6" fill="#cbbae6" stroke="currentColor" stroke-width="1.8"/>
+                <ellipse cx="23.8" cy="20.5" rx="5.6" ry="2.1" fill="#ece4f6" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <strong>System <mark>Design</mark></strong>
+        </a>
+
+        <!-- Navigation Tabs -->
+        <nav id="topnav">
+            <button data-tab="learn" class="selected"><span class="navicon" data-icon="book"></span><span>Learn</span></button>
+            <button data-tab="practice"><span class="navicon" data-icon="settings"></span><span>Practice</span></button>
+            <button data-tab="lab"><span class="navicon" data-icon="window"></span><span>Design Lab</span></button>
+            <button data-tab="cheats"><span class="navicon" data-icon="sheets"></span><span>Cheatsheets</span></button>
+        </nav>
+
+        <!-- Search and Theme Controls -->
+        <div class="toptools">
+            <label class="searchbox">
+                <span class="navicon" data-icon="search"></span>
+                <input id="search" placeholder="Search lessons & concepts…" autocomplete="off">
+                <kbd>Ctrl K</kbd>
+            </label>
+            <button id="theme" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+            <small class="credit">Independent<br>learning project</small>
+        </div>
+
+    </header>
+
+    <!-- Search Results -->
+    <div id="searchresults" hidden></div>
+
+
+    <!-- ====================================== -->
+    <!-- MAIN WEBSITE WORKSPACE                 -->
+    <!-- ====================================== -->
+
+    <div class="workspace" id="workspace">
+
+        <!-- LEFT SIDEBAR: COURSE CONTENT -->
+        <aside class="sidebar" id="sidebar">
+            <div class="coursehead">
+                <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4.3l2 2.2H17a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z" fill="currentColor"/></svg>
+                <b>Course</b>
+                <small>40 lessons</small>
+            </div>
+
+            <!-- Chapter folders and lessons -->
+            <div id="chapters"></div>
+
+            <!-- Course Progress -->
+            <section class="progresscard" id="progresscard">
+                <button id="courseprogress" class="progressbutton" aria-expanded="false">
+                    <b>PROGRESS</b>
+                    <span id="progresscount">0 / 40</span>
+                    <span class="chev" data-icon="chevronRight"></span>
+                </button>
+                <div class="progressbody" id="progressbody" hidden></div>
+            </section>
+
+            <!-- Restart course: clears progress and goes back to lesson 1 -->
+            <button id="restartcourse" class="restartbutton" title="Clear your progress and start again from lesson 1"></button>
+
+            <!-- Developer credit -->
+            <p class="devcredit">
+                Developed by <b>Maha Munir</b><br>
+                <a href="https://www.linkedin.com/in/mahamunir022" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+            </p>
+        </aside>
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+
+        <!-- CENTER PANEL: LESSON AND ANIMATION -->
+        <main class="mainpanel" id="learn">
+
+            <div class="lessonhead">
+                <div id="breadcrumb" class="small"></div>
+                <div class="headingrow">
+                    <h1 id="lessonname"></h1>
+                    <div class="badges" id="badges"></div>
+                </div>
+                <p id="intro"></p>
+            </div>
+
+            <!-- Animation stage -->
+            <section class="canvas" id="canvas">
+                <div class="metrics" id="metrics"></div>
+                <div class="canvascontrols">
+                    <button id="replay" class="tool" title="Replay this step (R)"><span class="navicon" data-icon="replay"></span><span>Replay</span></button>
+                    <button id="pause" class="tool" title="Pause traffic (Space)"><span class="navicon" data-icon="pause"></span><span>Pause</span></button>
+                    <button id="expand" class="tool tool--icon" title="Full screen" aria-label="Show the diagram full screen"><span class="navicon" data-icon="expand"></span></button>
+                </div>
+                <div class="stagehost" id="stagehost"></div>
+                <div class="legend" id="legend"></div>
+            </section>
+
+            <!-- Lesson Timeline -->
+            <section class="timelinepanel">
+                <div class="timelinehead">
+                    <b>IN THIS LESSON</b>
+                    <small id="timelinecount"></small>
+                </div>
+                <div id="timeline"></div>
+            </section>
+
+        </main>
+
+
+        <!-- RIGHT SIDEBAR: LESSON EXPLANATION -->
+        <aside class="rightpanel" id="rightpanel">
+
+            <section class="stepcard">
+                <div class="stepheader">
+                    <b id="stepcount"></b>
+                    <span id="tag" class="tag"></span>
+                </div>
+
+                <div id="stepbody" class="stepbody">
+                    <h2 id="steptitle"></h2>
+                    <div id="explanation"></div>
+                    <div id="callout"></div>
+                    <div id="changes"></div>
+                </div>
+
+                <div class="stepfooter">
+                    <div class="stepbuttons">
+                        <button id="back"><span class="navicon" data-icon="arrowLeft"></span><span>Back</span></button>
+                        <button id="next"></button>
+                    </div>
+                    <small class="keyhint"><span class="navicon" data-icon="keyboard"></span> <kbd>←</kbd> <kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> pause</small>
+                </div>
+            </section>
+
+            <section class="objectives">
+                <b>YOU'LL LEARN</b>
+                <div id="objectives"></div>
+            </section>
+
+        </aside>
+
+
+        <!-- PRACTICE, DESIGN LAB, CHEATSHEETS -->
+        <main id="extra" hidden></main>
+
+    </div>
+
+
+    <!-- RESTART COURSE CONFIRMATION -->
+    <dialog id="restartdialog" aria-labelledby="restarttitle">
+        <h2 id="restarttitle">Restart the course?</h2>
+        <p>This clears your progress (<b id="restartcount">0 of 40</b> lessons done) and takes you back to the first lesson.</p>
+        <p class="restartnote">Your theme, language, saved designs and practice scores are kept.</p>
+        <div class="restartactions">
+            <button id="restartcancel" type="button">Cancel</button>
+            <button id="restartconfirm" type="button">Yes, restart</button>
+        </div>
+    </dialog>
+
+    <!-- COURSE PROGRESS DIALOG (kept for compatibility) -->
+    <dialog id="progressdialog">
+        <form method="dialog"><button class="close">×</button></form>
+        <h2>Course progress</h2>
+        <div id="progressdetails"></div>
+    </dialog>
+
+
+    <!-- ====================================== -->
+    <!-- JAVASCRIPT FILES                       -->
+    <!-- ====================================== -->
+
+    <!-- Course structure and shared helpers -->
+    <script src="lessons/catalog.js"></script>
+    <script src="icons.js"></script>
+    <script src="metrics.js"></script>
+    <script src="lessons/kit.js"></script>
+
+    <!-- Lesson content, one file per chapter -->
+    <script src="lessons/01-foundations.js"></script>
+    <script src="lessons/02-scaling.js"></script>
+    <script src="lessons/03-data-storage.js"></script>
+    <script src="lessons/03b-data-storage.js"></script>
+    <script src="lessons/04-communication.js"></script>
+    <script src="lessons/05-reliability.js"></script>
+    <script src="lessons/06-architecture.js"></script>
+    <script src="lessons/07-security.js"></script>
+    <script src="lessons/08-shipping.js"></script>
+    <script src="lessons/09-whole-systems.js"></script>
+
+    <!-- Isometric components and engine (used by the Design Lab) -->
+    <script src="components.js"></script>
+    <script src="engine.js"></script>
+
+    <!-- Lesson stage renderer -->
+    <script src="stage.js"></script>
+
+    <!-- Main application logic -->
+    <script src="app.js"></script>
+
+    <!-- Practice Section -->
+    <script src="practice.js"></script>
+
+    <!-- Design Lab -->
+    <script src="design-lab.js"></script>
+
+    <!-- Cheatsheets -->
+    <script src="cheatsheets.js"></script>
+
+    <!-- Interface and Language Settings -->
+    <script src="interface.js"></script>
+
+    <!-- Specialized Visual Components (Design Lab) -->
+    <script src="special-components.js"></script>
+
+    <!-- Animation speed (Design Lab) -->
+    <script src="animation-controls.js"></script>
+
+    <!-- Restart course button -->
+    <script src="restart.js"></script>
+
+</body>
+
+</html>

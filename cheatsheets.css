@@ -1,0 +1,419 @@
+
+/* ==========================================
+   CHEATSHEETS PAGE
+   ========================================== */
+
+.cheat-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    color: var(--ink);
+}
+
+.cheat-page-header {
+    margin-bottom: 24px;
+}
+
+.cheat-page-header small {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+}
+
+.cheat-page-header h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.cheat-page-header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   OVERVIEW STATISTICS
+   ========================================== */
+
+.cheat-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.cheat-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.cheat-stat small {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+}
+
+.cheat-stat strong {
+    font-size: 28px;
+}
+
+
+/* ==========================================
+   SEARCH AND FILTER TOOLBAR
+   ========================================== */
+
+.cheat-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    padding: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.cheat-search-group,
+.cheat-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cheat-toolbar label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+}
+
+.cheat-toolbar input,
+.cheat-toolbar select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.cheat-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+#cheat-result-count {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.cheat-results-toolbar button {
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   CHAPTER SECTIONS
+   ========================================== */
+
+.cheat-chapter {
+    margin-bottom: 28px;
+}
+
+.cheat-chapter-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.cheat-chapter-dot {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+.cheat-chapter-heading h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.cheat-chapter-heading small {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   CHEATSHEET CARD GRID
+   ========================================== */
+
+.cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.cheat-card {
+    min-width: 0;
+    padding: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.cheat-card:hover {
+    border-color: #91a87a;
+}
+
+.cheat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cheat-topic {
+    padding: 5px 8px;
+    border-left: 3px solid var(--topic-color);
+    background: var(--panel);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.cheat-lesson-number {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+.cheat-card h3 {
+    margin: 16px 0 10px;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.cheat-definition {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   EXPANDABLE NOTES
+   ========================================== */
+
+.cheat-details {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.cheat-details summary {
+    padding: 12px 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.cheat-details summary:hover {
+    color: var(--ink);
+}
+
+.cheat-detail-content {
+    padding-bottom: 14px;
+}
+
+.cheat-detail-content h4 {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    margin: 12px 0;
+}
+
+.cheat-detail-content ul {
+    padding-left: 20px;
+    margin: 10px 0 18px;
+}
+
+.cheat-detail-content li {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+
+/* ==========================================
+   PRACTICAL EXAMPLE
+   ========================================== */
+
+.cheat-example {
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.cheat-example h4 {
+    margin-top: 0;
+    color: var(--muted);
+}
+
+.cheat-example p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   FORMULA AND REFERENCE
+   ========================================== */
+
+.cheat-formula {
+    padding: 13px;
+    background: var(--purple);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.cheat-formula h4 {
+    margin-top: 0;
+}
+
+.cheat-formula pre {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   CARD BUTTONS
+   ========================================== */
+
+.cheat-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 15px;
+}
+
+.cheat-card-footer button {
+    font-size: 11px;
+}
+
+.cheat-card-footer button:first-child {
+    background: var(--green);
+    color: #293322;
+    border-color: #91a87a;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   EMPTY SEARCH RESULTS
+   ========================================== */
+
+.cheat-empty {
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.cheat-empty h3 {
+    font-size: 18px;
+}
+
+.cheat-empty p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.cheat-empty button {
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .cheat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .cheat-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .cheat-overview {
+        gap: 7px;
+    }
+
+    .cheat-stat {
+        padding: 10px;
+    }
+
+    .cheat-stat small {
+        font-size: 8px;
+    }
+
+    .cheat-stat strong {
+        font-size: 22px;
+    }
+
+    .cheat-card {
+        padding: 14px;
+    }
+
+    .cheat-card h3 {
+        font-size: 15px;
+    }
+
+    .cheat-page-header h1 {
+        font-size: 24px;
+    }
+
+    .cheat-chapter-heading h2 {
+        font-size: 14px;
+    }
+}

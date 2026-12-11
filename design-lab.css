@@ -1,0 +1,506 @@
+
+/* ==========================================
+   DESIGN LAB PAGE
+   ========================================== */
+
+.design-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    color: var(--ink);
+}
+
+.design-heading {
+    margin-bottom: 20px;
+}
+
+.design-heading small {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.design-heading h1 {
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.design-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   SAVE AND LOAD TOOLBAR
+   ========================================== */
+
+.design-filebar,
+.design-templatebar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.design-page input:not([type="checkbox"]):not([type="range"]),
+.design-page select {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 9px;
+    font: inherit;
+    font-size: 12px;
+    min-width: 0;
+}
+
+#design-name {
+    flex: 1;
+    min-width: 150px;
+}
+
+#design-saved {
+    flex: 1;
+    max-width: 230px;
+}
+
+.design-templatebar label {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    letter-spacing: 0.6px;
+}
+
+.design-templatebar select {
+    flex: 1;
+}
+
+.design-page button {
+    font-family: inherit;
+    font-size: 11px;
+    padding: 8px 11px;
+}
+
+.design-page .design-primary {
+    background: var(--green);
+    color: #293322;
+    border: 1px solid #82966b;
+    box-shadow: 0 2px 0 #63734e;
+    font-weight: bold;
+}
+
+.design-page .design-primary:disabled {
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   LIVE STATISTICS
+   ========================================== */
+
+.design-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.design-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.design-stat small {
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+}
+
+.design-stat strong {
+    font-size: 22px;
+}
+
+.design-good {
+    color: #54813f;
+}
+
+.design-bad {
+    color: #b34d4d;
+}
+
+.dark .design-good {
+    color: #a9c78c;
+}
+
+.dark .design-bad {
+    color: #ff9c96;
+}
+
+
+/* ==========================================
+   MAIN EDITOR LAYOUT
+   ========================================== */
+
+.design-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: start;
+    gap: 12px;
+}
+
+.design-main {
+    min-width: 0;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.design-componentbar {
+    padding: 2px 0 12px;
+}
+
+.design-componentbar small {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    letter-spacing: 0.8px;
+}
+
+.design-component-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.design-component-buttons button {
+    background: var(--panel);
+}
+
+.design-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+
+/* ==========================================
+   ARCHITECTURE CANVAS
+   ========================================== */
+
+.design-canvas {
+    position: relative;
+    height: clamp(350px, 45vw, 500px);
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#design-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+}
+
+.design-node {
+    cursor: grab;
+}
+
+.design-node:active {
+    cursor: grabbing;
+}
+
+#design-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+.design-empty-icon {
+    font-size: 55px;
+    color: #91a87a;
+}
+
+#design-empty h3 {
+    color: var(--ink);
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+#design-empty p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   CANVAS LEGEND
+   ========================================== */
+
+.design-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 12px 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.design-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.design-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border: 1px solid #473d32;
+    border-radius: 50%;
+}
+
+.request-dot {
+    background: #f1b47c;
+}
+
+.response-dot {
+    background: #a9cf97;
+}
+
+.failure-dot {
+    background: #db5b56;
+}
+
+#design-status {
+    min-height: 38px;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   RIGHT-SIDE INSPECTOR
+   ========================================== */
+
+.design-inspector {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.design-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px;
+}
+
+.design-panel h3 {
+    font-size: 14px;
+    margin: 0 0 15px;
+}
+
+.design-panel label {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin: 12px 0 6px;
+}
+
+.design-panel p {
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#design-node-label {
+    width: 100%;
+}
+
+.design-property-actions {
+    display: grid;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+#design-fail {
+    background: #f0d8d8;
+    border-color: #c99595;
+    color: #923b3b;
+}
+
+#design-recover {
+    background: #dce9cf;
+    border-color: #a1b98e;
+    color: #35552e;
+}
+
+
+/* ==========================================
+   CONNECTION PROPERTIES
+   ========================================== */
+
+.design-connection {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.design-connection b {
+    display: block;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.design-connection small {
+    display: block;
+    margin-top: 5px;
+}
+
+.design-connection input[type="range"] {
+    width: 100%;
+    accent-color: #83ad68;
+    cursor: pointer;
+}
+
+.design-connection .design-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+}
+
+.design-checkbox input {
+    accent-color: #83ad68;
+}
+
+.design-remove {
+    width: 100%;
+    margin-top: 6px;
+    color: var(--danger);
+}
+
+#design-connections {
+    max-height: 420px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+
+/* ==========================================
+   INSTRUCTIONS
+   ========================================== */
+
+.design-instructions {
+    padding: 18px;
+    margin-top: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.design-instructions h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.design-instructions ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.design-instructions li {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 1250px) {
+
+    .design-editor {
+        grid-template-columns: minmax(0, 1fr) 200px;
+    }
+
+    .design-stat strong {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .design-editor {
+        grid-template-columns: 1fr;
+    }
+
+    .design-inspector {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .design-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .design-inspector {
+        grid-template-columns: 1fr;
+    }
+
+    .design-filebar,
+    .design-templatebar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #design-saved {
+        max-width: none;
+    }
+
+    .design-canvas {
+        height: 320px;
+    }
+
+    .design-heading h1 {
+        font-size: 23px;
+    }
+}
